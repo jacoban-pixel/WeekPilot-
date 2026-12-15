@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#0d1224">
 <meta name="description" content="WeekPilot: plan your whole school week in one place.">
 <title>WeekPilot</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WeekPilot">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--bg:#0d1224;--card:#151c33;--card2:#1c2542;--line:#27314f;--tx:#e9edf8;--mu:#8c97b5;--ac:#f5b94a;--sky:#6fb7ff;--bad:#ff7a8a;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
@@ -191,6 +198,7 @@ function vData(){
   return `<h1>Backup and data</h1>${n?`<div class="card">${esc(n)}</div>`:""}
   <div class="card"><h2>Your data stays on this device</h2><p class="meta">${S.tasks.length} tasks and ${S.events.length} events are saved in this browser. Clearing browser data erases them, so export a backup now and then. You can move it to another device with Import.</p>
   <div class="acts"><button class="btn" data-act="export">Export backup</button><label class="btn g">Import backup<input id="imp" type="file" accept=".json,application/json" hidden></label></div></div>
+  <div class="card"><h2>Install as an app</h2><p class="meta">iPhone: open this page in Safari, tap Share, then Add to Home Screen. Android: open the browser menu, then tap Install app.</p></div>
   <div class="card"><h2>Other</h2><div class="acts"><button class="btn g" data-act="sample">Add sample data</button><button class="btn g" data-act="reset">${armed?"Tap again to erase everything":"Erase all data"}</button></div></div>`;
 }
 
@@ -234,6 +242,7 @@ document.addEventListener("change",e=>{
 });
 
 load();render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
